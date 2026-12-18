@@ -1,38 +1,56 @@
-<nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+<nav class="navbar navbar-expand-lg navbar-light sticky-top">
   <div class="container-fluid">
-    <!-- Navbar Brand (Left-aligned) -->
-    <!-- <a class="navbar-brand" href="#">AMAR SHARMA</a> -->
+    <a class="navbar-brand" routerLink="/home">{{ i18n.t.nav.brand }}</a>
 
-    <!-- Navbar Toggler (for mobile view) -->
-    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+    <button
+      class="navbar-toggler"
+      type="button"
+      data-bs-toggle="collapse"
+      data-bs-target="#navbarNav"
+      aria-controls="navbarNav"
+      aria-expanded="false"
+      aria-label="Toggle navigation"
+    >
       <span class="navbar-toggler-icon"></span>
     </button>
 
-    <!-- Center-aligned Navigation Links -->
     <div class="collapse navbar-collapse justify-content-center" id="navbarNav">
       <ul class="navbar-nav">
         <li class="nav-item">
-          <a class="nav-link active" aria-current="page" routerLink="/home">Home</a>
+          <a class="nav-link" routerLink="/home" routerLinkActive="active-link">{{ i18n.t.nav.home }}</a>
         </li>
         <li class="nav-item">
-          <a class="nav-link" routerLink="/skills">Skills</a>
+          <a class="nav-link" routerLink="/skills" routerLinkActive="active-link">{{ i18n.t.nav.skills }}</a>
         </li>
         <li class="nav-item">
-          <a class="nav-link" routerLink="/projects">Projects</a>
+          <a class="nav-link" routerLink="/projects" routerLinkActive="active-link">{{ i18n.t.nav.projects }}</a>
         </li>
         <li class="nav-item">
-          <a class="nav-link" routerLink="/experience">Experience</a>
+          <a class="nav-link" routerLink="/experience" routerLinkActive="active-link">{{ i18n.t.nav.experience }}</a>
         </li>
         <li class="nav-item">
-          <a class="nav-link" routerLink="/about">About</a>
+          <a class="nav-link" routerLink="/job-match" routerLinkActive="active-link">{{ i18n.t.nav.jobMatch }}</a>
         </li>
         <li class="nav-item">
-          <a class="nav-link" routerLink="/contact">Contact</a>
+          <a class="nav-link" routerLink="/about" routerLinkActive="active-link">{{ i18n.t.nav.about }}</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" routerLink="/contact" routerLinkActive="active-link">{{ i18n.t.nav.contact }}</a>
         </li>
       </ul>
     </div>
 
-    <!-- Right-aligned Empty Div to Balance the Navbar -->
-    <div class="navbar-right-placeholder"></div>
+    <!-- Language Switcher: EN | DE | HI -->
+    <div class="lang-switcher" aria-label="Language switcher">
+      <button
+        type="button"
+        class="lang-btn"
+        *ngFor="let lang of languages"
+        [class.active]="i18n.currentLang === lang.code"
+        (click)="switchLang(lang.code)"
+      >
+        {{ lang.label }}
+      </button>
+    </div>
   </div>
 </nav>

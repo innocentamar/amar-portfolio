@@ -1,60 +1,69 @@
-<!-- <div class="about-container">
-    <section class="about-section">
-      <div class="content-wrapper">
-        <h2 class="section-title">About Me</h2>
-        <p class="section-subtitle">
-          I'm Amar Sharma, a passionate software developer with a strong focus on .NET and Angular.
-          My mission is to craft clean, efficient, and scalable code that solves real-world problems.
+<section id="about" class="about-section">
+  <div class="container">
+    <div class="row align-items-center mb-5">
+      <div class="col-lg-7 about-text" appScrollReveal>
+        <h2 class="section-title">{{ i18n.t.aboutSection.title }}</h2>
+        <p class="about-description" *ngFor="let para of i18n.t.aboutSection.paragraphs">
+          {{ para }}
         </p>
-        
-        <div class="about-content">
-          <div class="about-text">
-            <p>
-              With a solid background in software development, I have honed my skills in creating full-stack web applications
-              that are not only functional but also aesthetically pleasing. My expertise lies in .NET, Angular, and various modern
-              web technologies that enable me to deliver robust solutions for clients.
-            </p>
-            <p>
-              When I'm not coding, you'll find me boxing, playing chess, or exploring new technologies. I believe in continuous
-              learning and am always on the lookout for new challenges that can push me to the next level.
-            </p>
-            <p>
-              Let's build something amazing together!
-            </p>
-          </div>
-          <div class="about-image">
-            <img src="assets/Amar-image.jpg" alt="Amar Sharma" class="profile-img">
-          </div>
-        </div>
       </div>
-    </section>
-  </div>
-   -->
 
-
-   <section id="about" class="about-section">
-    <div class="container">
-      <div class="row">
-        <div class="col-md-6 about-text">
-          <h2 class="section-title">About Me</h2>
-          <p class="about-description">
-            I'm Amar Sharma, a passionate software developer with a strong focus on .NET and Angular. My mission is to craft clean, efficient, and scalable code that solves real-world problems.
-          </p>
-          <p class="about-description">
-            With a solid background in software development, I have honed my skills in creating full-stack web applications that are not only functional but also aesthetically pleasing. My expertise lies in .NET, Angular, and various modern web technologies that enable me to deliver robust solutions for clients.
-          </p>
-          <p class="about-description">
-            When I'm not coding, you'll find me boxing, playing chess, or exploring new technologies. I believe in continuous learning and am always on the lookout for new challenges that can push me to the next level.
-          </p>
-          <p class="about-description">
-            Let's build something amazing together!
-          </p>
-        </div>
-        <div class="col-md-6 about-image">
-          <img src="assets/Amar-image.jpg" alt="Amar Sharma" class="img-fluid">
+      <div class="col-lg-5 about-image" appScrollReveal [revealDelay]="120">
+        <div class="about-photo-frame" appTilt3d [tiltMax]="6">
+          <img src="assets/Amar-profile-blazer.jpg" alt="Amar Sharma" class="img-fluid" />
         </div>
       </div>
     </div>
-  </section>
-  
-  
+
+    <!-- Education, Certifications & Languages Cards -->
+    <div class="row g-4">
+      <div class="col-lg-6" appScrollReveal>
+        <div class="info-card">
+          <div class="info-card-header">
+            <i class="fas fa-graduation-cap"></i>
+            <h3>{{ i18n.t.aboutSection.educationTitle }}</h3>
+          </div>
+          <h4>{{ i18n.t.aboutSection.degree }}</h4>
+          <p class="muted-line">{{ i18n.t.aboutSection.university }}</p>
+          <div class="edu-badges">
+            <span class="edu-pill">{{ i18n.t.aboutSection.period }}</span>
+            <span class="edu-pill green-pill">{{ i18n.t.aboutSection.anabin }}</span>
+          </div>
+          <p class="cgpa-line">{{ i18n.t.aboutSection.cgpa }}</p>
+
+          <div class="iot-box">
+            <h5><i class="fas fa-microchip"></i> {{ i18n.t.aboutSection.iotTitle }}</h5>
+            <p>{{ i18n.t.aboutSection.iotDesc }}</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-lg-6" appScrollReveal [revealDelay]="100">
+        <div class="info-card mb-4">
+          <div class="info-card-header">
+            <i class="fas fa-certificate"></i>
+            <h3>{{ i18n.t.aboutSection.certsTitle }}</h3>
+          </div>
+          <ul class="cert-list">
+            <li *ngFor="let cert of i18n.t.aboutSection.certs">
+              <i class="fas fa-check-circle"></i> {{ cert }}
+            </li>
+          </ul>
+        </div>
+
+        <div class="info-card">
+          <div class="info-card-header">
+            <i class="fas fa-language"></i>
+            <h3>{{ i18n.t.aboutSection.languagesTitle }}</h3>
+          </div>
+          <div class="lang-grid">
+            <div class="lang-item" *ngFor="let lang of i18n.t.aboutSection.languages">
+              <strong>{{ lang.name }}</strong>
+              <span>{{ lang.level }}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

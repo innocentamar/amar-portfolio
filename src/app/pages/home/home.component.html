@@ -1,85 +1,138 @@
 <section class="hero-section">
+  <div class="hero-grid-bg"></div>
 
-  <div class="container">
+  <div class="container position-relative">
+    <!-- Berlin & German Chancenkarte Recruiter Strip -->
+    <div class="recruiter-banner animate__animated animate__fadeInDown">
+      <span class="banner-pill green-pill">
+        <i class="fas fa-passport"></i> {{ i18n.t.hero.chancenkarteBadge }}
+      </span>
+      <span class="banner-pill">
+        <i class="fas fa-map-marker-alt"></i> {{ i18n.t.hero.locationBadge }}
+      </span>
+      <span class="banner-pill">
+        <i class="fas fa-bolt"></i> {{ i18n.t.hero.availabilityBadge }}
+      </span>
+    </div>
+
     <div class="row align-items-center">
-
       <!-- Left Side -->
-      <div class="col-md-7 hero-text">
-
+      <div class="col-lg-7 hero-text animate__animated animate__fadeInLeft">
         <h1>
-          Hi, I'm <span>Amar Sharma</span>
+          {{ i18n.t.hero.greeting }} <span class="highlight">{{ i18n.t.hero.name }}</span>
         </h1>
 
         <h3 class="typing-role">
-          <span #typedElement></span>
+          <span #typedElement></span><span class="typed-caret" aria-hidden="true">|</span>
         </h3>
 
-        <p class="hero-tech">
-          ASP.NET Core • Angular • SQL Server • REST APIs
-        </p>
+        <p class="hero-tech">{{ i18n.t.hero.techLine }}</p>
 
-        <!-- API STATUS -->
+        <!-- Live Backend Status -->
         <div class="api-status">
-          <p>
-            Backend Status:
-            <span [ngClass]="apiOnline === 'true' ? 'status-online' : 'status-offline'">
-              {{ apiOnline === 'true' ? 'ONLINE' : 'OFFLINE' }}
-            </span>
-          </p>
+          <span>{{ i18n.t.hero.backendStatus }}</span>
+          <span [ngClass]="apiOnline === 'true' ? 'status-online' : 'status-offline'">
+            {{ apiOnline === 'true' ? i18n.t.hero.online : i18n.t.hero.offline }}
+          </span>
         </div>
 
-        <p class="hero-description">
-          Software Engineer with 3+ years of experience building scalable
-          enterprise applications using ASP.NET Core, Angular and SQL Server.
-          Experienced in banking and financial systems handling high-volume
-          transactions and secure APIs.
-        </p>
+        <p class="hero-description">{{ i18n.t.hero.description }}</p>
 
-        <!-- Buttons -->
+        <!-- CTA Buttons -->
         <div class="hero-buttons">
-
-          <a routerLink="/projects" class="btn-primary">
-            View Projects
+          <a href="#projects" class="btn-primary">
+            <i class="fas fa-code-branch"></i> {{ i18n.t.hero.btnProjects }}
           </a>
 
           <a href="assets/Resume/Amar_Sharma_Resume_dotNet_fullStack.pdf" download class="btn-outline">
-            Download Resume
+            <i class="fas fa-file-pdf"></i> {{ i18n.t.hero.btnResume }}
           </a>
 
+          <a href="#job-matcher" class="btn-outline-green">
+            <i class="fas fa-check-double"></i> {{ i18n.t.hero.btnMatcher }}
+          </a>
+
+          <button type="button" class="btn-outline" (click)="printSummary()">
+            <i class="fas fa-print"></i> {{ i18n.t.hero.btnPrint }}
+          </button>
         </div>
 
-        <!-- NEW SINGLE ROW STATS -->
-        <div class="hero-stats" style="display:flex;justify-content: space-between;">
-
+        <!-- 4 Impact Metrics -->
+        <div class="hero-stats">
           <div class="stat">
-            <h4>{{experienceCount}}+</h4>
-            <p>Years Experience</p>
+            <h4>{{ experienceCount }}+</h4>
+            <p>{{ i18n.t.hero.stats.yearsLabel }}</p>
           </div>
-
           <div class="stat">
-            <h4>{{apiCount}}+</h4>
-            <p>APIs Developed</p>
+            <h4>{{ latencyCount }}%</h4>
+            <p>{{ i18n.t.hero.stats.latencyLabel }}</p>
           </div>
-
           <div class="stat">
-            <h4>{{projectCount}}+</h4>
-            <p>Enterprise Projects</p>
+            <h4>{{ uptimeCount }}%</h4>
+            <p>{{ i18n.t.hero.stats.uptimeLabel }}</p>
           </div>
-
+          <div class="stat">
+            <h4>{{ apiCount }}+</h4>
+            <p>{{ i18n.t.hero.stats.apisLabel }}</p>
+          </div>
         </div>
-
       </div>
 
-      <!-- Right Side Image -->
-      <div class="col-md-5 hero-image">
-
-        <div class="photo-glow">
-          <img src="assets/Amar-image.jpg" alt="Amar Sharma">
+      <!-- Right Side 3D Photo Orbital Frame -->
+      <div class="col-lg-5 hero-image animate__animated animate__fadeInRight">
+        <div class="photo-3d-stage" appTilt3d [tiltMax]="10" [style.transform]="heroScrollTransform">
+          <div class="orbital-ring ring-outer"></div>
+          <div class="orbital-ring ring-inner"></div>
+          <span class="orbit-badge badge-dotnet">.NET 10</span>
+          <span class="orbit-badge badge-angular">Angular</span>
+          <span class="orbit-badge badge-azure">Azure</span>
+          <div class="photo-glow">
+            <img src="assets/Amar-profile-blazer.jpg" alt="Amar Sharma" />
+          </div>
         </div>
-
       </div>
-
     </div>
   </div>
-
 </section>
+
+<!-- Full Scrollable Portfolio Sections -->
+<app-skills></app-skills>
+<app-projects></app-projects>
+<app-experience></app-experience>
+<app-architecture-flow></app-architecture-flow>
+<app-job-matcher></app-job-matcher>
+
+<!-- Live GitHub Activity -->
+<section class="github-section" *ngIf="repos.length > 0">
+  <div class="container">
+    <div class="text-center mb-4" appScrollReveal>
+      <h2 class="section-title">{{ i18n.t.githubSection.title }}</h2>
+      <p class="section-subtitle">{{ i18n.t.githubSection.subtitle }}</p>
+    </div>
+
+    <div class="row g-3">
+      <div class="col-md-6 col-lg-3" *ngFor="let repo of repos; let i = index" appScrollReveal [revealDelay]="i * 70">
+        <div class="repo-card">
+          <h5><i class="fab fa-github"></i> {{ repo.name }}</h5>
+          <p class="repo-desc">{{ repo.description || 'Full stack / backend repository' }}</p>
+          <div class="repo-meta">
+            <span *ngIf="repo.language" class="repo-lang">{{ repo.language }}</span>
+            <span class="repo-stars"><i class="fas fa-star"></i> {{ repo.stargazers_count }}</span>
+          </div>
+          <a [href]="repo.html_url" target="_blank" rel="noopener noreferrer" class="repo-link">
+            {{ i18n.t.githubSection.viewRepo }} <i class="fas fa-external-link-alt"></i>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="text-center mt-4">
+      <a href="https://github.com/innocentamar" target="_blank" rel="noopener noreferrer" class="btn-outline">
+        <i class="fab fa-github"></i> {{ i18n.t.githubSection.profileBtn }}
+      </a>
+    </div>
+  </div>
+</section>
+
+<app-about></app-about>
+<app-contact></app-contact>

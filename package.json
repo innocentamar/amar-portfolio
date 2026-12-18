@@ -5,6 +5,7 @@
     "ng": "ng",
     "start": "ng serve --poll 2000",
     "build": "ng build",
+    "build:gh-pages": "ng build --base-href /amar-portfolio/",
     "watch": "ng build --watch --configuration development",
     "test": "ng test"
   },

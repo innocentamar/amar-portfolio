@@ -6,6 +6,7 @@ import { ProjectsComponent } from './pages/projects/projects.component';
 import { ContactComponent } from './pages/contact/contact.component';
 import { SkillsComponent } from './pages/skills/skills.component';
 import { ExperienceComponent } from './pages/experience/experience.component';
+import { JobMatcherComponent } from './pages/job-matcher/job-matcher.component';
 
 const routes: Routes = [
   { path: 'home', component: HomeComponent },
@@ -14,14 +15,13 @@ const routes: Routes = [
   { path: 'skills', component: SkillsComponent },
   { path: 'projects', component: ProjectsComponent },
   { path: 'experience', component: ExperienceComponent },
+  { path: 'job-match', component: JobMatcherComponent },
   { path: 'contact', component: ContactComponent },
-  { path: '**', redirectTo: '/home' } // Wildcard route for a 404 page
-
-
+  { path: '**', redirectTo: '/home' }
 ];
 
 @NgModule({
-  imports: [RouterModule.forRoot(routes)],
+  imports: [RouterModule.forRoot(routes, { scrollPositionRestoration: 'enabled' })],
   exports: [RouterModule]
 })
-export class AppRoutingModule { }
+export class AppRoutingModule {}

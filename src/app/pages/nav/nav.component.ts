@@ -1,26 +1,22 @@
-import { Component, OnInit, HostListener } from '@angular/core';
+import { Component } from '@angular/core';
+import { LangCode } from 'src/app/data/translations';
+import { TranslationService } from 'src/app/services/translation.service';
 
 @Component({
   selector: 'app-nav',
   templateUrl: './nav.component.html',
   styleUrls: ['./nav.component.css']
 })
-export class NavComponent implements OnInit {
+export class NavComponent {
+  languages: { code: LangCode; label: string }[] = [
+    { code: 'en', label: 'EN' },
+    { code: 'de', label: 'DE' },
+    { code: 'hi', label: 'HI' }
+  ];
 
-  constructor() { }
+  constructor(public i18n: TranslationService) {}
 
-  ngOnInit(): void {
+  switchLang(code: LangCode): void {
+    this.i18n.setLanguage(code);
   }
-
-  // @HostListener('window:scroll', [])
-  // onWindowScroll() {
-  //   const navbar = document.querySelector('.navbar') as HTMLElement;
-  //   if (window.pageYOffset > 50) {
-  //     navbar.classList.add('scrolled');
-  //   } else {
-  //     navbar.classList.remove('scrolled');
-  //   }
-  // }
-
-
 }

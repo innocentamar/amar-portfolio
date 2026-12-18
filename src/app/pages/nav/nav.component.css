@@ -1,60 +1,87 @@
-/* Navbar customization */
-
-body {
-    padding-top: 100px; /* space for sticky navbar */
-}
 .navbar {
-  position: fixed;
-    width: 100%;
-    z-index: 1030;
-    padding: 0.5rem 1rem; /* smaller padding to fit mobile */
-    background-color: #000000 !important;
-    
+  width: 100%;
+  z-index: 1030;
+  padding: 0.7rem 1.25rem;
+  background-color: rgba(253, 250, 246, 0.94) !important;
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--border-soft);
 }
 
-.sticky-top {
-  position: -webkit-sticky; /* For Safari */
-  position: sticky;
-  top: 0;
-  z-index: 1030;
+.navbar-brand {
+  font-weight: 700;
+  letter-spacing: 1px;
+  color: var(--ink-primary) !important;
+  font-size: 1.1rem;
 }
 
 .navbar-nav .nav-link {
-  padding: 10px 20px;
-  color: white;
+  padding: 8px 14px;
+  color: var(--ink-muted);
+  font-size: 0.96rem;
+  font-weight: 500;
+  position: relative;
+  transition: color 0.25s ease;
 }
 
-.navbar-nav .nav-link:hover {
-  background-color: rgba(255, 255, 255, 0.1);
-  border-radius: 5px;
+.navbar-nav .nav-link:hover,
+.navbar-nav .nav-link.active-link {
+  color: var(--accent-sage-deep);
+  font-weight: 700;
 }
 
-/* Navigation Bar */
-
-
-.navbar a {
-  color: #FFE6E6;
+.navbar-nav .nav-link.active-link::after {
+  content: '';
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  bottom: 2px;
+  height: 2px;
+  background: var(--accent-sage);
 }
 
-.navbar a:hover {
-  color: #FF2626;
+.lang-switcher {
+  display: flex;
+  gap: 4px;
+  background: var(--bg-sage-mist);
+  border: 1px solid var(--border-soft);
+  border-radius: 20px;
+  padding: 3px;
+}
+
+.lang-btn {
+  border: none;
+  background: transparent;
+  color: var(--ink-muted);
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 16px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.lang-btn:hover {
+  color: var(--ink-primary);
+}
+
+.lang-btn.active {
+  background: var(--accent-sage-deep);
+  color: var(--bg-ivory);
 }
 
 @media (max-width: 991px) {
-    .navbar-collapse {
-        background-color: #000000; /* keeps background black */
-        position: absolute;
-        top: 100%;
-        left: 0;
-        width: 100%;
-    }
+  .navbar-collapse {
+    background-color: var(--bg-ivory);
+    padding: 12px 0;
+    border-top: 1px solid var(--border-soft);
+  }
 
-    .navbar-nav {
-        flex-direction: column;
-        text-align: center;
-    }
+  .navbar-nav {
+    text-align: center;
+  }
 
-    .navbar-nav .nav-item {
-        margin: 0.5rem 0;
-    }
+  .lang-switcher {
+    margin-left: auto;
+    margin-right: 10px;
+  }
 }

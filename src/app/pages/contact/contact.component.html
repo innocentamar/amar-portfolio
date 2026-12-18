@@ -1,48 +1,119 @@
-<section class="contact-section">
+<section id="contact" class="contact-section">
   <div class="container">
-    <h2 class="section-title text-center">Contact Us</h2>
-    <div class="row">
-      <!-- Contact Info -->
-      <div class="col-md-6 contact-info">
-        <h3>Get in Touch</h3>
-        <p>If you have any questions or would like to work together, feel free to reach out!</p>
-        <ul>
-          <li><i class="fas fa-phone"></i> +91 720 864 9738</li>
-          <li><i class="fas fa-envelope"></i> amarnsharma18&#64;gmail.com</li>
-          <li><i class="fas fa-map-marker-alt"></i> Navi Mumbai, India</li>
+    <div class="text-center mb-5" appScrollReveal>
+      <h2 class="section-title">{{ i18n.t.contactSection.title }}</h2>
+    </div>
+
+    <div class="row g-4">
+      <div class="col-md-6 contact-info" appScrollReveal>
+        <h3>{{ i18n.t.contactSection.getInTouch }}</h3>
+        <p>{{ i18n.t.contactSection.intro }}</p>
+
+        <ul class="contact-list">
+          <li>
+            <i class="fas fa-map-marker-alt"></i>
+            <span>{{ i18n.t.contactSection.locationValue }}</span>
+          </li>
+          <li>
+            <i class="fas fa-id-card"></i>
+            <span class="auth-highlight">{{ i18n.t.contactSection.workAuthValue }}</span>
+          </li>
+          <li class="email-row">
+            <i class="fas fa-envelope"></i>
+            <a href="mailto:amarsharma.de@gmail.com" class="contact-link">{{ contactEmail }}</a>
+            <button type="button" class="copy-btn" (click)="copyEmail()">
+              <i class="far fa-copy"></i>
+              {{ emailCopied ? i18n.t.contactSection.copiedEmail : i18n.t.contactSection.copyEmail }}
+            </button>
+          </li>
+          <li>
+            <i class="fas fa-phone"></i>
+            <ng-container *ngIf="showPhone; else hiddenPhone">
+              <a href="tel:+491797080263" class="contact-link">{{ contactPhone }}</a>
+            </ng-container>
+            <ng-template #hiddenPhone>
+              <button type="button" class="reveal-phone-btn" (click)="revealPhone()">
+                {{ i18n.t.contactSection.revealPhone }}
+              </button>
+            </ng-template>
+          </li>
+          <li>
+            <i class="fab fa-linkedin"></i>
+            <a href="https://www.linkedin.com/in/amar-sharma-software-engineer/" target="_blank" rel="noopener noreferrer" class="contact-link">
+              linkedin.com/in/amar-sharma-software-engineer
+            </a>
+          </li>
         </ul>
       </div>
-      
-      <!-- Contact Form -->
-      <div class="col-md-6">
-        <form [formGroup]="contactForm" (ngSubmit)="onSubmit()">
-          <div class="form-group">
-            <label for="name">Name</label>
-            <input type="text" id="name" formControlName="name" class="form-control" placeholder="Your Name">
-            <div *ngIf="name?.touched && name?.invalid" class="invalid-feedback">
-              <div *ngIf="name?.errors?.['required']">Name is required.</div>
-            </div>
-          </div>
-          <div class="form-group">
-            <label for="email">Email</label>
-            <input type="email" id="email" formControlName="email" class="form-control" placeholder="Your Email">
-            <div *ngIf="email?.touched && email?.invalid" class="invalid-feedback">
-              <div *ngIf="email?.errors?.['required']">Email is required.</div>
-              <div *ngIf="email?.errors?.['email']">Invalid email format.</div>
-            </div>
-          </div>
-          <div class="form-group">
-            <label for="message">Message</label>
-            <textarea id="message" formControlName="message" class="form-control" rows="4" placeholder="Your Message"></textarea>
-            <div *ngIf="message?.touched && message?.invalid" class="invalid-feedback">
-              <div *ngIf="message?.errors?.['required']">Message is required.</div>
-            </div>
-          </div>
-          <button type="submit" class="btn btn-primary" [disabled]="isSending || contactForm.invalid">
-            <span *ngIf="!isSending">Send Message</span>
 
+      <div class="col-md-6" appScrollReveal [revealDelay]="100">
+        <form [formGroup]="contactForm" (ngSubmit)="onSubmit()" class="contact-form-card" novalidate>
+          <!-- Rate Limit Countdown Banner -->
+          <div *ngIf="rateLimitSeconds > 0" class="rate-limit-banner">
+            <i class="fas fa-hourglass-half"></i>
+            {{ i18n.t.contactSection.rateLimitMsg }} ({{ rateLimitSeconds }}s)
+          </div>
+
+          <div class="form-group">
+            <label for="name">{{ i18n.t.contactSection.nameLabel }}</label>
+            <input
+              type="text"
+              id="name"
+              formControlName="name"
+              class="form-control"
+              [class.is-invalid]="name?.touched && name?.invalid"
+              [placeholder]="i18n.t.contactSection.namePlaceholder"
+            />
+            <div *ngIf="name?.touched && name?.invalid" class="invalid-feedback">
+              <div *ngIf="name?.errors?.['required']">{{ i18n.t.contactSection.nameRequired }}</div>
+              <div *ngIf="name?.errors?.['trimmedMin']">{{ i18n.t.contactSection.nameMinLength }}</div>
+              <div *ngIf="name?.errors?.['maxlength']">{{ i18n.t.contactSection.nameMaxLength }}</div>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="email">{{ i18n.t.contactSection.emailLabel }}</label>
+            <input
+              type="email"
+              id="email"
+              formControlName="email"
+              class="form-control"
+              [class.is-invalid]="email?.touched && email?.invalid"
+              [placeholder]="i18n.t.contactSection.emailPlaceholder"
+            />
+            <div *ngIf="email?.touched && email?.invalid" class="invalid-feedback">
+              <div *ngIf="email?.errors?.['required']">{{ i18n.t.contactSection.emailRequired }}</div>
+              <div *ngIf="email?.errors?.['email']">{{ i18n.t.contactSection.emailInvalid }}</div>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <div class="label-row">
+              <label for="message">{{ i18n.t.contactSection.messageLabel }}</label>
+              <span class="char-counter" [class.low]="messageLength > 0 && messageLength < 10">
+                {{ messageLength }} / 1000
+              </span>
+            </div>
+            <textarea
+              id="message"
+              formControlName="message"
+              class="form-control"
+              rows="4"
+              [class.is-invalid]="message?.touched && message?.invalid"
+              [placeholder]="i18n.t.contactSection.messagePlaceholder"
+            ></textarea>
+            <div *ngIf="message?.touched && message?.invalid" class="invalid-feedback">
+              <div *ngIf="message?.errors?.['required']">{{ i18n.t.contactSection.messageRequired }}</div>
+              <div *ngIf="message?.errors?.['trimmedMin']">{{ i18n.t.contactSection.messageMinLength }}</div>
+              <div *ngIf="message?.errors?.['maxlength']">{{ i18n.t.contactSection.messageMaxLength }}</div>
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-primary" [disabled]="isSending || rateLimitSeconds > 0">
+            <span *ngIf="!isSending && rateLimitSeconds === 0">{{ i18n.t.contactSection.sendBtn }}</span>
+            <span *ngIf="!isSending && rateLimitSeconds > 0">Wait {{ rateLimitSeconds }}s</span>
             <span *ngIf="isSending">
-              <i class="fas fa-spinner fa-spin"></i> Sending...
+              <i class="fas fa-spinner fa-spin"></i> {{ i18n.t.contactSection.sendingBtn }}
             </span>
           </button>
         </form>

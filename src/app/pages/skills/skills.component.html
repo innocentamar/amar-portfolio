@@ -1,118 +1,76 @@
 <section id="skills" class="skills-section">
-
   <div class="container">
+    <div class="text-center" appScrollReveal>
+      <h2 class="section-title">{{ i18n.t.skillsSection.title }}</h2>
+      <p class="section-subtitle">{{ i18n.t.skillsSection.subtitle }}</p>
+    </div>
 
-    <h2 class="section-title text-center">Technical Skills</h2>
-    <p class="section-subtitle text-center">
-      Technologies I use to build scalable and high-performance applications
-    </p>
+    <div class="skill-filters" appScrollReveal [revealDelay]="80">
+      <button
+        type="button"
+        class="filter-btn"
+        [class.active]="selectedCategory === 'all'"
+        (click)="selectCategory('all')"
+      >
+        {{ i18n.t.skillsSection.filterAll }}
+      </button>
+      <button
+        type="button"
+        class="filter-btn"
+        *ngFor="let g of i18n.t.skillsSection.groups"
+        [class.active]="selectedCategory === g.id"
+        (click)="selectCategory(g.id)"
+      >
+        <i [class]="g.icon"></i> {{ g.title }}
+      </button>
+    </div>
 
-    <div class="row">
+    <div class="row g-4 mt-2">
+      <div
+        class="col-lg-6"
+        *ngFor="let group of visibleGroups; let i = index"
+        appScrollReveal
+        [revealDelay]="i * 80"
+      >
+        <div class="skill-bento-card" appTilt3d [tiltMax]="5">
+          <div class="card-glow-bar"></div>
 
-      <!-- Skill Card -->
-      <div class="col-md-4">
-        <div class="skill-card">
-
-          <div class="skill-header">
-            <img src="assets/skills/dotnet.png" alt=".NET">
-            <h4>.NET / C#</h4>
+          <div class="group-header">
+            <span class="group-icon"><i [class]="group.icon"></i></span>
+            <h3>{{ group.title }}</h3>
           </div>
 
-          <div class="skill-bar">
-            <div class="skill-progress" style="width:90%">
-              <span>90%</span>
+          <!-- Animated SVG Circular Rings for Core Skills -->
+          <div class="core-rings-grid">
+            <div class="ring-item" *ngFor="let core of getCoreSkills(group)">
+              <div class="svg-ring-wrap">
+                <svg viewBox="0 0 80 80" class="ring-svg">
+                  <circle cx="40" cy="40" [attr.r]="ringRadius" class="ring-track"></circle>
+                  <circle
+                    cx="40"
+                    cy="40"
+                    [attr.r]="ringRadius"
+                    class="ring-fill"
+                    [style.strokeDasharray]="ringCircumference"
+                    [style.strokeDashoffset]="getDashOffset(core.level)"
+                  ></circle>
+                </svg>
+                <span class="ring-pct">{{ core.level }}%</span>
+              </div>
+              <span class="ring-label">{{ core.name }}</span>
             </div>
           </div>
 
-        </div>
-      </div>
-
-      <div class="col-md-4">
-        <div class="skill-card">
-
-          <div class="skill-header">
-            <img src="assets/skills/angular.png" alt="Angular">
-            <h4>Angular</h4>
-          </div>
-
-          <div class="skill-bar">
-            <div class="skill-progress" style="width:85%">
-              <span>85%</span>
+          <!-- Interactive 3D Skill Chips -->
+          <div class="skill-chips-grid">
+            <div class="tech-chip" *ngFor="let skill of group.skills" [class.is-core]="skill.highlight">
+              <span class="chip-dot"></span>
+              <span class="chip-name">{{ skill.name }}</span>
+              <span class="chip-score">{{ skill.level }}%</span>
             </div>
           </div>
-
         </div>
       </div>
-
-      <div class="col-md-4">
-        <div class="skill-card">
-
-          <div class="skill-header">
-            <img src="assets/skills/sql.png" alt="SQL Server">
-            <h4>SQL Server</h4>
-          </div>
-
-          <div class="skill-bar">
-            <div class="skill-progress" style="width:85%">
-              <span>85%</span>
-            </div>
-          </div>
-
-        </div>
-      </div>
-
-      <div class="col-md-4">
-        <div class="skill-card">
-
-          <div class="skill-header">
-            <img src="assets/skills/api.png" alt="Web API">
-            <h4>ASP.NET Web API</h4>
-          </div>
-
-          <div class="skill-bar">
-            <div class="skill-progress" style="width:88%">
-              <span>88%</span>
-            </div>
-          </div>
-
-        </div>
-      </div>
-
-      <div class="col-md-4">
-        <div class="skill-card">
-
-          <div class="skill-header">
-            <img src="assets/skills/git.png" alt="Git">
-            <h4>Git / GitHub</h4>
-          </div>
-
-          <div class="skill-bar">
-            <div class="skill-progress" style="width:80%">
-              <span>80%</span>
-            </div>
-          </div>
-
-        </div>
-      </div>
-
-      <div class="col-md-4">
-        <div class="skill-card">
-
-          <div class="skill-header">
-            <img src="assets/skills/typescript.png" alt="TypeScript">
-            <h4>JavaScript / TypeScript</h4>
-          </div>
-
-          <div class="skill-bar">
-            <div class="skill-progress" style="width:82%">
-              <span>82%</span>
-            </div>
-          </div>
-
-        </div>
-      </div>
-
     </div>
   </div>
-
 </section>

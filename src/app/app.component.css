@@ -1,0 +1,33 @@
+.scroll-progress-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--accent-sage), var(--accent-sage-deep));
+  z-index: 2100;
+  transition: width 0.08s linear;
+}
+
+.scroll-top-btn {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid var(--accent-sage);
+  background: var(--accent-sage-deep);
+  color: var(--bg-ivory);
+  box-shadow: 0 8px 22px rgba(30, 41, 35, 0.25);
+  cursor: pointer;
+  z-index: 1600;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.scroll-top-btn:hover {
+  transform: translateY(-3px);
+  background: var(--accent-sage-dark);
+}

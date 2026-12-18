@@ -1,0 +1,81 @@
+<section id="job-matcher" class="matcher-section">
+  <div class="container">
+    <div class="text-center mb-4" appScrollReveal>
+      <h2 class="section-title">{{ i18n.t.matcher.title }}</h2>
+      <p class="section-subtitle">{{ i18n.t.matcher.subtitle }}</p>
+    </div>
+
+    <div class="matcher-card" appScrollReveal [revealDelay]="100">
+      <div class="sample-pills">
+        <span class="sample-label">{{ i18n.t.matcher.sampleLabel }}</span>
+        <button
+          type="button"
+          class="sample-btn"
+          *ngFor="let sample of i18n.t.matcher.samples"
+          (click)="useSample(sample.text)"
+        >
+          {{ sample.label }}
+        </button>
+      </div>
+
+      <textarea
+        class="matcher-textarea"
+        rows="5"
+        [formControl]="jdControl"
+        [placeholder]="i18n.t.matcher.placeholder"
+      ></textarea>
+
+      <div *ngIf="showEmptyWarning" class="matcher-warning">
+        <i class="fas fa-exclamation-circle"></i> {{ i18n.t.matcher.emptyWarning }}
+      </div>
+
+      <div class="matcher-actions">
+        <button type="button" class="btn-analyze" (click)="analyze()">
+          <i class="fas fa-bolt"></i> {{ i18n.t.matcher.analyzeBtn }}
+        </button>
+        <button type="button" class="btn-clear" (click)="clear()">
+          {{ i18n.t.matcher.clearBtn }}
+        </button>
+      </div>
+
+      <div *ngIf="result" class="match-result animate__animated animate__fadeInUp">
+        <div class="score-banner">
+          <div class="score-circle">
+            <span class="score-num">{{ result.score }}%</span>
+            <small>{{ i18n.t.matcher.scoreLabel }}</small>
+          </div>
+          <div class="score-meta">
+            <div class="work-rights-pill">
+              <i class="fas fa-check-circle"></i> {{ i18n.t.matcher.chancenkarteNote }}
+            </div>
+            <div class="score-bar-track">
+              <div class="score-bar-fill" [style.width.%]="result.score"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="row mt-4">
+          <div class="col-md-6 mb-3">
+            <h4><i class="fas fa-check-double"></i> {{ i18n.t.matcher.matchedTitle }}</h4>
+            <div class="skill-chips">
+              <span class="chip chip-matched" *ngFor="let skill of result.matched">{{ skill }}</span>
+              <span class="chip chip-neutral" *ngIf="result.matched.length === 0">Full Stack .NET / Angular</span>
+            </div>
+
+            <h4 class="mt-4"><i class="fas fa-plus-circle"></i> {{ i18n.t.matcher.additionalTitle }}</h4>
+            <div class="skill-chips">
+              <span class="chip chip-extra" *ngFor="let extra of result.additionalStrengths">{{ extra }}</span>
+            </div>
+          </div>
+
+          <div class="col-md-6">
+            <h4><i class="fas fa-award"></i> {{ i18n.t.matcher.proofTitle }}</h4>
+            <ul class="proof-list">
+              <li *ngFor="let p of result.proofs">{{ p }}</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

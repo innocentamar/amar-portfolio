@@ -1,3 +1,4 @@
 export const environment = {
-  production: true
+  production: true,
+  apiUrl: 'https://portfolio-api-q8zd.onrender.com/api'
 };

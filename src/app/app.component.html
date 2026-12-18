@@ -1,6 +1,16 @@
-
-
+<app-custom-cursor></app-custom-cursor>
+<div class="scroll-progress-bar" [style.width.%]="scrollProgress" aria-hidden="true"></div>
 
 <app-nav></app-nav>
 <router-outlet></router-outlet>
 <app-footer></app-footer>
+
+<button
+  type="button"
+  class="scroll-top-btn"
+  *ngIf="showScrollTop"
+  (click)="scrollToTop()"
+  aria-label="Scroll to top"
+>
+  <i class="fas fa-arrow-up"></i>
+</button>

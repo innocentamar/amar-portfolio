@@ -1,0 +1,39 @@
+.cursor-dot,
+.cursor-ring {
+  position: fixed;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0;
+  border-radius: 50%;
+  will-change: transform, opacity;
+}
+
+.cursor-dot {
+  width: 8px;
+  height: 8px;
+  background: var(--accent-sage-dark);
+  transition: opacity 0.2s ease;
+}
+
+.cursor-ring {
+  width: 34px;
+  height: 34px;
+  border: 1.8px solid var(--accent-sage-deep);
+  background: rgba(153, 188, 133, 0.1);
+  transition: width 0.2s ease, height 0.2s ease, background 0.2s ease, border-color 0.2s ease, opacity 0.2s ease;
+}
+
+.cursor-ring.is-hovering {
+  width: 50px;
+  height: 50px;
+  border-color: var(--accent-sage);
+  background: rgba(153, 188, 133, 0.22);
+}
+
+.cursor-ring.is-clicking {
+  width: 24px;
+  height: 24px;
+  background: rgba(74, 111, 61, 0.3);
+}

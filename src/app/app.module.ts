@@ -1,6 +1,10 @@
 import { NgModule } from '@angular/core';
 import { BrowserModule } from '@angular/platform-browser';
-import { ReactiveFormsModule } from '@angular/forms'; // Import ReactiveFormsModule
+import { ReactiveFormsModule } from '@angular/forms';
+import { HttpClientModule } from '@angular/common/http';
+import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
+import { ToastrModule } from 'ngx-toastr';
+
 import { AppRoutingModule } from './app-routing.module';
 import { AppComponent } from './app.component';
 import { HomeComponent } from './pages/home/home.component';
@@ -11,10 +15,11 @@ import { ContactComponent } from './pages/contact/contact.component';
 import { FooterComponent } from './pages/footer/footer.component';
 import { SkillsComponent } from './pages/skills/skills.component';
 import { ExperienceComponent } from './pages/experience/experience.component';
-import { HttpClientModule } from '@angular/common/http';
-import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
-import { ToastrModule } from 'ngx-toastr';
-
+import { JobMatcherComponent } from './pages/job-matcher/job-matcher.component';
+import { ScrollRevealDirective } from './directives/scroll-reveal.directive';
+import { Tilt3dDirective } from './directives/tilt3d.directive';
+import { CustomCursorComponent } from './components/custom-cursor/custom-cursor.component';
+import { ArchitectureFlowComponent } from './components/architecture-flow/architecture-flow.component';
 
 @NgModule({
   declarations: [
@@ -27,7 +32,11 @@ import { ToastrModule } from 'ngx-toastr';
     FooterComponent,
     SkillsComponent,
     ExperienceComponent,
-    
+    JobMatcherComponent,
+    ScrollRevealDirective,
+    Tilt3dDirective,
+    CustomCursorComponent,
+    ArchitectureFlowComponent
   ],
   imports: [
     BrowserModule,
@@ -36,12 +45,12 @@ import { ToastrModule } from 'ngx-toastr';
     HttpClientModule,
     BrowserAnimationsModule,
     ToastrModule.forRoot({
-    positionClass: 'toast-top-right',
-    timeOut: 3000,
-    preventDuplicates: true
-  })
+      positionClass: 'toast-top-right',
+      timeOut: 3000,
+      preventDuplicates: true
+    })
   ],
   providers: [],
   bootstrap: [AppComponent]
 })
-export class AppModule { }
+export class AppModule {}

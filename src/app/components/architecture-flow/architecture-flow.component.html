@@ -1,0 +1,86 @@
+<section class="arch-section">
+  <div class="container">
+    <div class="text-center mb-4">
+      <h2 class="section-title">{{ i18n.t.architecture.title }}</h2>
+      <p class="section-subtitle">{{ i18n.t.architecture.subtitle }}</p>
+    </div>
+
+    <div class="arch-card">
+      <!-- Before / After Mode Toggle -->
+      <div class="arch-top-bar">
+        <div class="mode-toggle" role="group" aria-label="Architecture mode">
+          <button
+            type="button"
+            class="mode-btn"
+            [class.active-legacy]="mode === 'legacy'"
+            (click)="setMode('legacy')"
+          >
+            {{ i18n.t.architecture.legacyBtn }}
+          </button>
+          <button
+            type="button"
+            class="mode-btn"
+            [class.active-opt]="mode === 'optimized'"
+            (click)="setMode('optimized')"
+          >
+            {{ i18n.t.architecture.optimizedBtn }}
+          </button>
+        </div>
+
+        <div class="arch-kpis">
+          <span class="kpi-pill" [class.is-good]="mode === 'optimized'">
+            {{ i18n.t.architecture.latencyLabel }}:
+            <strong>{{ mode === 'optimized' ? '-75%' : 'Baseline' }}</strong>
+          </span>
+          <span class="kpi-pill" [class.is-good]="mode === 'optimized'">
+            {{ i18n.t.architecture.throughputLabel }}:
+            <strong>{{ mode === 'optimized' ? '+25%' : 'Baseline' }}</strong>
+          </span>
+          <span class="kpi-pill" [class.is-good]="mode === 'optimized'">
+            {{ i18n.t.architecture.uptimeLabel }}:
+            <strong>{{ mode === 'optimized' ? '99.9%' : 'Intermittent' }}</strong>
+          </span>
+        </div>
+      </div>
+
+      <p class="arch-summary" [class.legacy-mode]="mode === 'legacy'">
+        {{ mode === 'optimized' ? i18n.t.architecture.optimizedSummary : i18n.t.architecture.legacySummary }}
+      </p>
+
+      <p class="click-hint">{{ i18n.t.architecture.clickHint }}</p>
+
+      <!-- 4-Stage Pipeline Flow -->
+      <div class="pipeline-grid">
+        <ng-container *ngFor="let step of i18n.t.architecture.steps; let last = last">
+          <button
+            type="button"
+            class="stage-node"
+            [class.selected]="selectedStepId === step.id"
+            [class.legacy]="mode === 'legacy'"
+            (click)="selectStep(step.id)"
+          >
+            <span class="stage-icon"><i [class]="step.icon"></i></span>
+            <span class="stage-title">{{ step.title }}</span>
+            <span class="stage-metric">
+              {{ mode === 'optimized' ? step.optimizedMetric : step.legacyMetric }}
+            </span>
+          </button>
+          <span class="flow-arrow" *ngIf="!last" aria-hidden="true">
+            <i class="fas fa-arrow-right"></i>
+          </span>
+        </ng-container>
+      </div>
+
+      <!-- Selected Stage Detail Panel -->
+      <div class="stage-detail" *ngIf="selectedStep as st">
+        <div class="detail-header">
+          <h5><i [class]="st.icon"></i> {{ st.title }}</h5>
+          <span class="detail-badge" [class.legacy]="mode === 'legacy'">
+            {{ mode === 'optimized' ? st.optimizedMetric : st.legacyMetric }}
+          </span>
+        </div>
+        <p>{{ mode === 'optimized' ? st.optimizedDetail : st.legacyDetail }}</p>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,108 +1,226 @@
-/* Footer Section */
 .footer {
-    background-color: #343a40;
-    color: #ffffff;
-    padding: 40px 0;
-    font-family: 'Poppins', sans-serif;
-  }
-  
-  .footer h3 {
-    font-size: 1.5rem;
-    margin-bottom: 20px;
-  }
-  
-  .footer p {
-    font-size: 1rem;
-    line-height: 1.6;
-  }
-  
-  .footer-links ul {
-    list-style-type: none;
-    padding: 0;
-  }
-  
-  .footer-links ul li {
-    margin-bottom: 10px;
-  }
-  
-  .footer-links ul li a {
-    color: #ffffff;
-    text-decoration: none;
-    font-size: 1rem;
-  }
-  
-  .footer-links ul li a:hover {
-    color: #ff6f61;
-    text-decoration: underline;
-  }
-  
-  .footer-social .social-icons {
-    display: flex;
-    gap: 15px;
-  }
-  
-  .footer-social .social-icons a {
-    color: #ffffff;
-    font-size: 1.5rem;
-    text-decoration: none;
-  }
-  
-  .footer-social .social-icons a:hover {
-    color: #ff6f61;
-  }
-  
-  .footer-bottom {
-    background-color: #2b2f33;
-    padding: 10px 0;
-    text-align: center;
-    font-size: 0.9rem;
-  }
-  
-  .footer-bottom p {
-    margin: 0;
-    color: #ffffff;
-  }
-  
-  /* Responsive Design */
-  @media (max-width: 768px) {
-    .footer {
-      text-align: center;
-    }
-  
-    .footer .col-md-4 {
-      margin-bottom: 20px;
-    }
-  }
-  
+  background-color: var(--bg-sage-mist);
+  color: var(--ink-primary);
+  padding-top: 45px;
+  border-top: 1px solid var(--border-soft);
+}
 
-  /* Footer Section */
-.footer {
-    background-color: #000000; /* Black background */
-    color: #FFE6E6; /* Light text */
+.footer h3 {
+  font-size: 1.3rem;
+  margin-bottom: 14px;
+  color: var(--ink-primary);
+  font-weight: 700;
+}
+
+.footer p {
+  font-size: 0.94rem;
+  line-height: 1.6;
+  color: var(--ink-muted);
+}
+
+.footer-links ul {
+  list-style-type: none;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px 16px;
+}
+
+.footer-links ul li a {
+  color: var(--ink-muted);
+  text-decoration: none;
+  font-size: 0.94rem;
+  font-weight: 500;
+  transition: color 0.2s ease;
+}
+
+.footer-links ul li a:hover {
+  color: var(--accent-sage-deep);
+  text-decoration: underline;
+}
+
+.footer-social .social-icons {
+  display: flex;
+  gap: 14px;
+}
+
+.footer-social .social-icons a {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: var(--bg-ivory);
+  border: 1px solid var(--border-soft);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--accent-sage-deep);
+  font-size: 1.1rem;
+  text-decoration: none;
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.footer-social .social-icons a:hover {
+  background: var(--accent-sage);
+  color: var(--ink-primary);
+  transform: translateY(-2px);
+}
+
+.footer-bottom {
+  margin-top: 32px;
+  background: var(--accent-sage-dark);
+  color: var(--bg-ivory);
+  padding: 12px 0;
+  font-size: 0.88rem;
+}
+
+.footer-bottom-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.copyright-text {
+  margin: 0;
+  color: var(--bg-ivory) !important;
+}
+
+.visitor-counter-wrapper {
+  position: relative;
+  display: inline-block;
+  outline: none;
+}
+
+.visitor-counter-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(253, 250, 246, 0.14);
+  border: 1px solid rgba(253, 250, 246, 0.35);
+  border-radius: 20px;
+  padding: 6px 14px;
+  font-size: 0.85rem;
+  color: var(--bg-ivory);
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.visitor-counter-wrapper:hover .visitor-counter-badge,
+.visitor-counter-wrapper:focus .visitor-counter-badge {
+  background: rgba(253, 250, 246, 0.24);
+}
+
+.visitor-number {
+  color: #d9f99d;
+  font-size: 0.96rem;
+}
+
+.hover-hint {
+  font-size: 0.7rem;
+  opacity: 0.8;
+  transition: transform 0.2s ease;
+}
+
+.visitor-counter-wrapper:hover .hover-hint,
+.visitor-counter-wrapper:focus .hover-hint {
+  transform: rotate(180deg);
+}
+
+.country-popover {
+  position: absolute;
+  right: 0;
+  bottom: calc(100% + 10px);
+  min-width: 230px;
+  background: var(--bg-ivory);
+  color: var(--ink-primary);
+  border: 1px solid var(--accent-sage);
+  border-radius: 12px;
+  padding: 12px 14px;
+  box-shadow: 0 14px 32px rgba(30, 41, 35, 0.22);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(8px);
+  transition: opacity 0.22s ease, transform 0.22s ease, visibility 0.22s ease;
+  z-index: 1500;
+}
+
+.visitor-counter-wrapper:hover .country-popover,
+.visitor-counter-wrapper:focus .country-popover {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.popover-title {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--accent-sage-deep);
+  margin-bottom: 8px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--border-soft);
+}
+
+.country-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  max-height: 180px;
+  overflow-y: auto;
+}
+
+.country-list li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 4px 0;
+  font-size: 0.84rem;
+}
+
+.country-name {
+  color: var(--ink-primary);
+  font-weight: 500;
+}
+
+.country-count {
+  background: var(--bg-sage-mist);
+  color: var(--accent-sage-dark);
+  font-weight: 700;
+  padding: 1px 8px;
+  border-radius: 10px;
+  font-size: 0.78rem;
+}
+
+.no-data-msg {
+  margin: 0;
+  font-size: 0.8rem !important;
+  color: var(--ink-muted) !important;
+}
+
+@media (max-width: 768px) {
+  .footer {
+    text-align: center;
   }
-  
-  .footer h3 {
-    color: #FF2626; /* Bright red for headings */
+
+  .footer .col-md-4 {
+    margin-bottom: 24px;
   }
-  
-  .footer-links ul li a {
-    color: #FFE6E6;
+
+  .footer-social .social-icons {
+    justify-content: center;
   }
-  
-  .footer-links ul li a:hover {
-    color: #BD1616;
+
+  .footer-bottom-inner {
+    justify-content: center;
   }
-  
-  .footer-social .social-icons a {
-    color: #FFE6E6;
+
+  .country-popover {
+    right: 50%;
+    transform: translateX(50%) translateY(8px);
   }
-  
-  .footer-social .social-icons a:hover {
-    color: #FF2626;
+
+  .visitor-counter-wrapper:hover .country-popover,
+  .visitor-counter-wrapper:focus .country-popover {
+    transform: translateX(50%) translateY(0);
   }
-  
-  .footer-bottom {
-    background-color: #BD1616; /* Dark red for the footer bottom */
-    color: #FFE6E6;
-  }
-  
+}
