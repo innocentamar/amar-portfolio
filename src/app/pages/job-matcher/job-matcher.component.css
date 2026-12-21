@@ -60,7 +60,7 @@
 
 .matcher-warning {
   margin-top: 10px;
-  color: #b91c1c;
+  color: var(--danger-ink);
   font-size: 0.9rem;
 }
 
@@ -72,7 +72,7 @@
 
 .btn-analyze {
   background: var(--accent-sage-deep);
-  color: var(--bg-ivory);
+  color: var(--btn-ink);
   border: none;
   padding: 10px 24px;
   border-radius: 8px;
@@ -82,6 +82,7 @@
 
 .btn-analyze:hover {
   background: var(--accent-sage-dark);
+  color: var(--btn-ink);
 }
 
 .btn-clear {

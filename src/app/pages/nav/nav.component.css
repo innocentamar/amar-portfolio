@@ -2,9 +2,10 @@
   width: 100%;
   z-index: 1030;
   padding: 0.7rem 1.25rem;
-  background-color: rgba(253, 250, 246, 0.94) !important;
+  background-color: var(--nav-bg) !important;
   backdrop-filter: blur(8px);
   border-bottom: 1px solid var(--border-soft);
+  transition: background-color 0.25s ease, border-color 0.25s ease;
 }
 
 .navbar-brand {
@@ -39,6 +40,34 @@
   background: var(--accent-sage);
 }
 
+.nav-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.theme-toggle-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--bg-sage-mist);
+  border: 1px solid var(--border-soft);
+  color: var(--accent-sage-deep);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: transform 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.theme-toggle-btn:hover {
+  border-color: var(--accent-sage);
+  background: var(--accent-sage);
+  color: var(--on-sage);
+  transform: translateY(-1px);
+}
+
 .lang-switcher {
   display: flex;
   gap: 4px;
@@ -66,7 +95,7 @@
 
 .lang-btn.active {
   background: var(--accent-sage-deep);
-  color: var(--bg-ivory);
+  color: var(--btn-ink);
 }
 
 @media (max-width: 991px) {
@@ -80,7 +109,7 @@
     text-align: center;
   }
 
-  .lang-switcher {
+  .nav-controls {
     margin-left: auto;
     margin-right: 10px;
   }

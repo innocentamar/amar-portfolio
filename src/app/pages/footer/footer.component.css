@@ -61,14 +61,14 @@
 
 .footer-social .social-icons a:hover {
   background: var(--accent-sage);
-  color: var(--ink-primary);
+  color: var(--on-sage);
   transform: translateY(-2px);
 }
 
 .footer-bottom {
   margin-top: 32px;
-  background: var(--accent-sage-dark);
-  color: var(--bg-ivory);
+  background: var(--footer-bar-bg);
+  color: var(--footer-bar-ink);
   padding: 12px 0;
   font-size: 0.88rem;
 }
@@ -83,7 +83,7 @@
 
 .copyright-text {
   margin: 0;
-  color: var(--bg-ivory) !important;
+  color: var(--footer-bar-ink) !important;
 }
 
 .visitor-counter-wrapper {
@@ -101,7 +101,7 @@
   border-radius: 20px;
   padding: 6px 14px;
   font-size: 0.85rem;
-  color: var(--bg-ivory);
+  color: var(--footer-bar-ink);
   cursor: pointer;
   transition: background 0.2s ease;
 }

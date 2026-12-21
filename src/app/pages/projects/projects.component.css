@@ -35,6 +35,7 @@
 .project-card img.logo-fit {
   object-fit: contain;
   padding: 12px;
+  background: #FDFAF6;
 }
 
 .project-card:hover img {
@@ -45,7 +46,7 @@
   position: absolute;
   top: 12px;
   left: 12px;
-  background: rgba(253, 250, 246, 0.94);
+  background: var(--nav-bg);
   border: 1px solid var(--accent-sage);
   color: var(--accent-sage-dark);
   padding: 4px 10px;
@@ -203,7 +204,7 @@
 
 .btn-close-modal {
   background: var(--accent-sage-deep);
-  color: var(--bg-ivory);
+  color: var(--btn-ink);
   border: none;
   border-radius: 8px;
   padding: 8px 20px;

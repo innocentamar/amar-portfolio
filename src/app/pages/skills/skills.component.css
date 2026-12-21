@@ -27,7 +27,7 @@
 .filter-btn:hover,
 .filter-btn.active {
   background: var(--accent-sage-deep);
-  color: var(--bg-ivory);
+  color: var(--btn-ink);
   border-color: var(--accent-sage-deep);
 }
 

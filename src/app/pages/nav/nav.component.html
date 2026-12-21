@@ -1,4 +1,8 @@
-<nav class="navbar navbar-expand-lg navbar-light sticky-top">
+<nav
+  class="navbar navbar-expand-lg sticky-top"
+  [class.navbar-dark]="themeService.isDark"
+  [class.navbar-light]="!themeService.isDark"
+>
   <div class="container-fluid">
     <a class="navbar-brand" routerLink="/home">{{ i18n.t.nav.brand }}</a>
 
@@ -40,17 +44,30 @@
       </ul>
     </div>
 
-    <!-- Language Switcher: EN | DE | HI -->
-    <div class="lang-switcher" aria-label="Language switcher">
+    <!-- Theme Toggle + Language Switcher -->
+    <div class="nav-controls">
       <button
         type="button"
-        class="lang-btn"
-        *ngFor="let lang of languages"
-        [class.active]="i18n.currentLang === lang.code"
-        (click)="switchLang(lang.code)"
+        class="theme-toggle-btn"
+        (click)="toggleTheme()"
+        [attr.aria-label]="themeService.isDark ? 'Switch to Light Sage theme' : 'Switch to Dark Sage theme'"
+        [attr.aria-pressed]="themeService.isDark"
+        [title]="themeService.isDark ? 'Light Sage' : 'Dark Sage'"
       >
-        {{ lang.label }}
+        <i class="fas" [ngClass]="themeService.isDark ? 'fa-sun' : 'fa-moon'"></i>
       </button>
+
+      <div class="lang-switcher" aria-label="Language switcher">
+        <button
+          type="button"
+          class="lang-btn"
+          *ngFor="let lang of languages"
+          [class.active]="i18n.currentLang === lang.code"
+          (click)="switchLang(lang.code)"
+        >
+          {{ lang.label }}
+        </button>
+      </div>
     </div>
   </div>
 </nav>

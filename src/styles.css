@@ -1,5 +1,6 @@
 /* Minimalist Organic Sage & Cream Theme (#FAF1E6, #FDFAF6, #E4EFE7, #99BC85) */
 :root {
+  color-scheme: light;
   --bg-ivory: #FDFAF6;
   --bg-cream: #FAF1E6;
   --bg-sage-mist: #E4EFE7;
@@ -10,6 +11,39 @@
   --ink-muted: #4A5D52;
   --border-soft: #D3E1CE;
   --shadow-soft: 0 10px 30px rgba(30, 41, 35, 0.07);
+  --nav-bg: rgba(253, 250, 246, 0.94);
+  --footer-bar-bg: #2D4A29;
+  --footer-bar-ink: #FDFAF6;
+  --btn-ink: #FDFAF6;
+  --on-sage: #152019;
+  --danger-bg: #fef2f2;
+  --danger-border: #dc2626;
+  --danger-ink: #991b1b;
+  --warn-ink: #b45309;
+}
+
+/* Minimal Dark Forest Sage Theme */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg-ivory: #101713;
+  --bg-cream: #16201B;
+  --bg-sage-mist: #1F2D25;
+  --accent-sage: #99BC85;
+  --accent-sage-deep: #8FB97A;
+  --accent-sage-dark: #B6D8A4;
+  --ink-primary: #EDF2EC;
+  --ink-muted: #A7B9AC;
+  --border-soft: #2A3B31;
+  --shadow-soft: 0 12px 32px rgba(0, 0, 0, 0.38);
+  --nav-bg: rgba(16, 23, 19, 0.92);
+  --footer-bar-bg: #0A100D;
+  --footer-bar-ink: #EDF2EC;
+  --btn-ink: #0E1612;
+  --on-sage: #152019;
+  --danger-bg: rgba(185, 28, 28, 0.16);
+  --danger-border: #ef4444;
+  --danger-ink: #fca5a5;
+  --warn-ink: #fbbf24;
 }
 
 html {
@@ -22,6 +56,7 @@ body {
   background: var(--bg-ivory);
   color: var(--ink-primary);
   overflow-x: hidden;
+  transition: background-color 0.25s ease, color 0.2s ease;
 }
 
 @media (pointer: fine) {
@@ -245,6 +280,18 @@ body {
 }
 
 @media print {
+  :root,
+  :root[data-theme="dark"] {
+    --bg-ivory: #fff;
+    --bg-cream: #fff;
+    --bg-sage-mist: #f1f5f9;
+    --ink-primary: #111;
+    --ink-muted: #334155;
+    --accent-sage-deep: #2D4A29;
+    --accent-sage-dark: #1E2923;
+    --border-soft: #cbd5e1;
+  }
+
   html,
   body {
     background: #fff !important;

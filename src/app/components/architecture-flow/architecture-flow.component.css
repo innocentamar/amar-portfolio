@@ -45,11 +45,11 @@
 
 .mode-btn.active-opt {
   background: var(--accent-sage-deep);
-  color: var(--bg-ivory);
+  color: var(--btn-ink);
 }
 
 .mode-btn.active-legacy {
-  background: #b91c1c;
+  background: var(--danger-border);
   color: #fff;
 }
 
@@ -85,9 +85,9 @@
 }
 
 .arch-summary.legacy-mode {
-  background: #fef2f2;
-  border-left-color: #b91c1c;
-  color: #7f1d1d;
+  background: var(--danger-bg);
+  border-left-color: var(--danger-border);
+  color: var(--danger-ink);
 }
 
 .click-hint {
@@ -127,7 +127,7 @@
 }
 
 .stage-node.legacy.selected {
-  border-color: #b91c1c;
+  border-color: var(--danger-border);
 }
 
 .stage-icon {
@@ -136,7 +136,7 @@
 }
 
 .stage-node.legacy .stage-icon {
-  color: #b91c1c;
+  color: var(--danger-border);
 }
 
 .stage-title {
@@ -156,8 +156,8 @@
 }
 
 .stage-node.legacy .stage-metric {
-  background: #fee2e2;
-  color: #991b1b;
+  background: var(--danger-bg);
+  color: var(--danger-ink);
 }
 
 .flow-arrow {
@@ -198,7 +198,8 @@
 }
 
 .detail-badge.legacy {
-  background: #b91c1c;
+  background: var(--danger-border);
+  color: #fff;
 }
 
 .stage-detail p {

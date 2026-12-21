@@ -1,5 +1,6 @@
 import { Component } from '@angular/core';
 import { LangCode } from 'src/app/data/translations';
+import { ThemeService } from 'src/app/services/theme.service';
 import { TranslationService } from 'src/app/services/translation.service';
 
 @Component({
@@ -14,9 +15,16 @@ export class NavComponent {
     { code: 'hi', label: 'HI' }
   ];
 
-  constructor(public i18n: TranslationService) {}
+  constructor(
+    public i18n: TranslationService,
+    public themeService: ThemeService
+  ) {}
 
   switchLang(code: LangCode): void {
     this.i18n.setLanguage(code);
+  }
+
+  toggleTheme(): void {
+    this.themeService.toggleTheme();
   }
 }

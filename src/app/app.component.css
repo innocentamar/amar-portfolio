@@ -17,7 +17,7 @@
   border-radius: 50%;
   border: 1px solid var(--accent-sage);
   background: var(--accent-sage-deep);
-  color: var(--bg-ivory);
+  color: var(--btn-ink);
   box-shadow: 0 8px 22px rgba(30, 41, 35, 0.25);
   cursor: pointer;
   z-index: 1600;
@@ -30,4 +30,5 @@
 .scroll-top-btn:hover {
   transform: translateY(-3px);
   background: var(--accent-sage-dark);
+  color: var(--btn-ink);
 }
