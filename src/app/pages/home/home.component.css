@@ -16,6 +16,10 @@
   pointer-events: none;
 }
 
+.hero-section > .container {
+  z-index: 2;
+}
+
 .recruiter-banner {
   display: flex;
   flex-wrap: wrap;

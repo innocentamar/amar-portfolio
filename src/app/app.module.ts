@@ -21,6 +21,7 @@ import { Tilt3dDirective } from './directives/tilt3d.directive';
 import { CustomCursorComponent } from './components/custom-cursor/custom-cursor.component';
 import { ArchitectureFlowComponent } from './components/architecture-flow/architecture-flow.component';
 import { TelemetryDrawerComponent } from './components/telemetry-drawer/telemetry-drawer.component';
+import { Hero3dCanvasComponent } from './components/hero-3d-canvas/hero-3d-canvas.component';
 
 @NgModule({
   declarations: [
@@ -38,7 +39,8 @@ import { TelemetryDrawerComponent } from './components/telemetry-drawer/telemetr
     Tilt3dDirective,
     CustomCursorComponent,
     ArchitectureFlowComponent,
-    TelemetryDrawerComponent
+    TelemetryDrawerComponent,
+    Hero3dCanvasComponent
   ],
   imports: [
     BrowserModule,
