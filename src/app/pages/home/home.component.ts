@@ -10,7 +10,7 @@ import {
 } from '@angular/core';
 import { skip, Subscription } from 'rxjs';
 import { GithubService, GitHubRepo } from 'src/app/services/github.service';
-import { HealthService } from 'src/app/services/health.service';
+import { TelemetryService } from 'src/app/services/telemetry.service';
 import { TranslationService } from 'src/app/services/translation.service';
 
 @Component({
@@ -22,6 +22,7 @@ export class HomeComponent implements OnInit, AfterViewInit, OnDestroy {
   @ViewChild('typedElement') typedElement!: ElementRef<HTMLElement>;
 
   apiOnline = 'checking';
+  apiLatencyMs: number | null = null;
   experienceCount = 0;
   latencyCount = 0;
   uptimeCount = 0;
@@ -36,7 +37,7 @@ export class HomeComponent implements OnInit, AfterViewInit, OnDestroy {
   private typingDestroyed = false;
 
   constructor(
-    private healthService: HealthService,
+    private telemetryService: TelemetryService,
     private githubService: GithubService,
     private ngZone: NgZone,
     public i18n: TranslationService
@@ -148,14 +149,19 @@ export class HomeComponent implements OnInit, AfterViewInit, OnDestroy {
   }
 
   checkAPI(): void {
-    this.healthService.checkHealth().subscribe({
-      next: (response: any) => {
-        this.apiOnline = response?.status === 'Online' ? 'true' : 'false';
+    this.telemetryService.fetchHealthTelemetry().subscribe({
+      next: (snapshot) => {
+        this.apiOnline = snapshot.status === 'Online' ? 'true' : 'false';
+        this.apiLatencyMs = snapshot.clientRttMs ?? null;
       },
       error: () => {
         this.apiOnline = 'false';
       }
     });
+  }
+
+  openTelemetryDrawer(): void {
+    this.telemetryService.open();
   }
 
   ngOnDestroy(): void {

@@ -89,6 +89,7 @@
 .api-status {
   display: inline-flex;
   align-items: center;
+  flex-wrap: wrap;
   gap: 8px;
   background: var(--bg-ivory);
   border: 1px solid var(--border-soft);
@@ -97,6 +98,28 @@
   margin: 8px 0 14px;
   font-size: 0.84rem;
   color: var(--ink-muted);
+}
+
+.api-rtt {
+  font-size: 0.78rem;
+  color: var(--ink-muted);
+}
+
+.api-inspect-link {
+  background: var(--bg-sage-mist);
+  border: 1px solid var(--border-soft);
+  color: var(--accent-sage-deep);
+  border-radius: 14px;
+  padding: 2px 9px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.api-inspect-link:hover {
+  background: var(--accent-sage);
+  color: var(--on-sage);
 }
 
 .status-online {

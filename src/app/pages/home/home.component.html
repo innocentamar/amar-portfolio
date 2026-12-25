@@ -28,12 +28,18 @@
 
         <p class="hero-tech">{{ i18n.t.hero.techLine }}</p>
 
-        <!-- Live Backend Status -->
+        <!-- Live Backend Status + Telemetry Trigger -->
         <div class="api-status">
           <span>{{ i18n.t.hero.backendStatus }}</span>
           <span [ngClass]="apiOnline === 'true' ? 'status-online' : 'status-offline'">
             {{ apiOnline === 'true' ? i18n.t.hero.online : i18n.t.hero.offline }}
           </span>
+          <span class="api-rtt" *ngIf="apiOnline === 'true' && apiLatencyMs !== null">
+            · {{ apiLatencyMs }}ms
+          </span>
+          <button type="button" class="api-inspect-link" (click)="openTelemetryDrawer()">
+            <i class="fas fa-satellite-dish"></i> Inspect
+          </button>
         </div>
 
         <p class="hero-description">{{ i18n.t.hero.description }}</p>

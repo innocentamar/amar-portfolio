@@ -46,6 +46,29 @@
   gap: 8px;
 }
 
+.api-lab-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 34px;
+  padding: 0 11px;
+  border-radius: 20px;
+  background: var(--bg-sage-mist);
+  border: 1px solid var(--border-soft);
+  color: var(--accent-sage-deep);
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.api-lab-btn:hover {
+  border-color: var(--accent-sage);
+  background: var(--accent-sage);
+  color: var(--on-sage);
+  transform: translateY(-1px);
+}
+
 .theme-toggle-btn {
   width: 34px;
   height: 34px;

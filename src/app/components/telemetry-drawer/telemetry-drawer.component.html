@@ -1,0 +1,148 @@
+<div class="telemetry-backdrop" *ngIf="isOpen" (click)="close()">
+  <aside
+    class="telemetry-drawer"
+    role="dialog"
+    aria-modal="true"
+    [attr.aria-label]="copy.title"
+    (click)="$event.stopPropagation()"
+  >
+    <div class="drawer-header">
+      <div>
+        <h4><i class="fas fa-satellite-dish"></i> {{ copy.title }}</h4>
+        <p class="drawer-sub">{{ copy.subtitle }}</p>
+      </div>
+      <button type="button" class="drawer-close-btn" (click)="close()" aria-label="Close">
+        <i class="fas fa-times"></i>
+      </button>
+    </div>
+
+    <div class="drawer-body">
+      <!-- Live Telemetry Summary -->
+      <div class="telemetry-toolbar">
+        <button type="button" class="btn-lab-primary" (click)="refreshTelemetry()" [disabled]="isProbing">
+          <i class="fas" [ngClass]="isProbing ? 'fa-spinner fa-spin' : 'fa-sync-alt'"></i>
+          {{ isProbing ? copy.refreshing : copy.refreshBtn }}
+        </button>
+        <span class="endpoint-tag">GET /api/health</span>
+      </div>
+
+      <div class="telemetry-grid">
+        <div class="tele-card">
+          <span class="tele-label">{{ copy.apiStatusLabel }}</span>
+          <strong class="tele-value" [ngClass]="telemetry?.status === 'Online' ? 'ok' : 'warn'">
+            {{ telemetry?.status || '—' }}
+            <small *ngIf="telemetry?.clientRttMs !== undefined">({{ telemetry?.clientRttMs }} ms)</small>
+          </strong>
+        </div>
+
+        <div class="tele-card">
+          <span class="tele-label">{{ copy.dbLabel }}</span>
+          <strong class="tele-value" [ngClass]="telemetry?.database?.connected ? 'ok' : 'warn'">
+            <ng-container *ngIf="telemetry?.database as db; else noDb">
+              {{ db.connected ? copy.connected : copy.disconnected }}
+              <small>({{ db.latencyMs }} ms)</small>
+            </ng-container>
+            <ng-template #noDb>—</ng-template>
+          </strong>
+        </div>
+
+        <div class="tele-card">
+          <span class="tele-label">{{ copy.runtimeLabel }}</span>
+          <strong class="tele-value">
+            {{ telemetry?.runtime || '.NET 10' }}
+          </strong>
+        </div>
+
+        <div class="tele-card">
+          <span class="tele-label">{{ copy.transportLabel }}</span>
+          <strong class="tele-value">
+            {{ telemetry?.emailTransport || 'HTTPS Webhook' }}
+          </strong>
+        </div>
+      </div>
+
+      <!-- 1. Interactive Rate-Limiter Playground -->
+      <section class="lab-section">
+        <h5>{{ copy.rateSectionTitle }}</h5>
+        <p class="lab-desc">{{ copy.rateSectionDesc }}</p>
+
+        <div class="lab-actions">
+          <button type="button" class="btn-lab-outline" (click)="sendSinglePing()">
+            <i class="fas fa-bolt"></i> {{ copy.singlePingBtn }}
+          </button>
+          <button type="button" class="btn-lab-primary" (click)="runBurstTest()" [disabled]="isBursting">
+            <i class="fas" [ngClass]="isBursting ? 'fa-spinner fa-spin' : 'fa-fire'"></i>
+            {{ isBursting ? copy.burstRunning : copy.burstTestBtn }}
+          </button>
+          <button type="button" class="btn-lab-ghost" *ngIf="callLogs.length" (click)="clearLogs()">
+            {{ copy.clearLogsBtn }}
+          </button>
+        </div>
+
+        <div class="call-log-list" *ngIf="callLogs.length">
+          <div class="call-log-row" *ngFor="let item of callLogs">
+            <span
+              class="status-pill"
+              [ngClass]="{
+                'status-2xx': item.status >= 200 && item.status < 300,
+                'status-429': item.status === 429,
+                'status-err': item.status !== 429 && (item.status < 200 || item.status >= 300)
+              }"
+            >
+              {{ item.status || 'ERR' }}
+            </span>
+            <span class="log-endpoint">{{ item.method }} {{ item.endpoint }}</span>
+            <span class="log-meta">
+              {{ item.clientRttMs }}ms
+              <ng-container *ngIf="item.retryAfterSeconds"> · Retry-After {{ item.retryAfterSeconds }}s</ng-container>
+            </span>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. Dry-Run Input Validation & XSS Safety Tester -->
+      <section class="lab-section">
+        <h5>{{ copy.validationSectionTitle }}</h5>
+        <p class="lab-desc">{{ copy.validationSectionDesc }}</p>
+
+        <div class="preset-row">
+          <button type="button" class="preset-chip" (click)="applyPreset('valid')">{{ copy.presetValid }}</button>
+          <button type="button" class="preset-chip" (click)="applyPreset('short')">{{ copy.presetShort }}</button>
+          <button type="button" class="preset-chip" (click)="applyPreset('xss')">{{ copy.presetXss }}</button>
+        </div>
+
+        <div class="dry-form">
+          <div class="dry-row">
+            <div class="dry-field">
+              <label for="dryName">{{ copy.nameLabel }}</label>
+              <input id="dryName" type="text" [(ngModel)]="dryName" />
+            </div>
+            <div class="dry-field">
+              <label for="dryEmail">{{ copy.emailLabel }}</label>
+              <input id="dryEmail" type="text" [(ngModel)]="dryEmail" />
+            </div>
+          </div>
+          <div class="dry-field">
+            <label for="dryMsg">{{ copy.messageLabel }}</label>
+            <textarea id="dryMsg" rows="2" [(ngModel)]="dryMessage"></textarea>
+          </div>
+          <button
+            type="button"
+            class="btn-lab-primary"
+            (click)="runDryRunValidation()"
+            [disabled]="isValidating"
+          >
+            <i class="fas" [ngClass]="isValidating ? 'fa-spinner fa-spin' : 'fa-shield-alt'"></i>
+            {{ isValidating ? copy.running : copy.runValidateBtn }}
+          </button>
+        </div>
+      </section>
+
+      <!-- Latest JSON Output -->
+      <section class="lab-section">
+        <h5>{{ copy.latestJsonTitle }}</h5>
+        <pre class="json-viewer">{{ latestPayloadText || copy.emptyJson }}</pre>
+      </section>
+    </div>
+  </aside>
+</div>

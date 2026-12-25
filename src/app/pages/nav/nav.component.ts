@@ -1,5 +1,6 @@
 import { Component } from '@angular/core';
 import { LangCode } from 'src/app/data/translations';
+import { TelemetryService } from 'src/app/services/telemetry.service';
 import { ThemeService } from 'src/app/services/theme.service';
 import { TranslationService } from 'src/app/services/translation.service';
 
@@ -17,7 +18,8 @@ export class NavComponent {
 
   constructor(
     public i18n: TranslationService,
-    public themeService: ThemeService
+    public themeService: ThemeService,
+    public telemetryService: TelemetryService
   ) {}
 
   switchLang(code: LangCode): void {
@@ -26,5 +28,9 @@ export class NavComponent {
 
   toggleTheme(): void {
     this.themeService.toggleTheme();
+  }
+
+  openTelemetry(): void {
+    this.telemetryService.open();
   }
 }

@@ -44,8 +44,19 @@
       </ul>
     </div>
 
-    <!-- Theme Toggle + Language Switcher -->
+    <!-- API Lab + Theme Toggle + Language Switcher -->
     <div class="nav-controls">
+      <button
+        type="button"
+        class="api-lab-btn"
+        (click)="openTelemetry()"
+        title="Live .NET 10 Telemetry & API Playground"
+        aria-label="Open Live .NET 10 Telemetry and API Playground"
+      >
+        <i class="fas fa-satellite-dish"></i>
+        <span>API</span>
+      </button>
+
       <button
         type="button"
         class="theme-toggle-btn"

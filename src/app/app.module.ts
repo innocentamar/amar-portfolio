@@ -1,6 +1,6 @@
 import { NgModule } from '@angular/core';
 import { BrowserModule } from '@angular/platform-browser';
-import { ReactiveFormsModule } from '@angular/forms';
+import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { HttpClientModule } from '@angular/common/http';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { ToastrModule } from 'ngx-toastr';
@@ -20,6 +20,7 @@ import { ScrollRevealDirective } from './directives/scroll-reveal.directive';
 import { Tilt3dDirective } from './directives/tilt3d.directive';
 import { CustomCursorComponent } from './components/custom-cursor/custom-cursor.component';
 import { ArchitectureFlowComponent } from './components/architecture-flow/architecture-flow.component';
+import { TelemetryDrawerComponent } from './components/telemetry-drawer/telemetry-drawer.component';
 
 @NgModule({
   declarations: [
@@ -36,11 +37,13 @@ import { ArchitectureFlowComponent } from './components/architecture-flow/archit
     ScrollRevealDirective,
     Tilt3dDirective,
     CustomCursorComponent,
-    ArchitectureFlowComponent
+    ArchitectureFlowComponent,
+    TelemetryDrawerComponent
   ],
   imports: [
     BrowserModule,
     AppRoutingModule,
+    FormsModule,
     ReactiveFormsModule,
     HttpClientModule,
     BrowserAnimationsModule,

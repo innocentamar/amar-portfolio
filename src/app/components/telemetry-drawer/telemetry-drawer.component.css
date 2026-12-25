@@ -1,0 +1,269 @@
+.telemetry-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 19, 0.56);
+  backdrop-filter: blur(3px);
+  z-index: 2200;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.telemetry-drawer {
+  width: min(520px, 96vw);
+  height: 100%;
+  background: var(--bg-ivory);
+  color: var(--ink-primary);
+  border-left: 1px solid var(--border-soft);
+  box-shadow: -12px 0 36px rgba(0, 0, 0, 0.25);
+  display: flex;
+  flex-direction: column;
+}
+
+.drawer-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 18px 20px;
+  background: var(--bg-cream);
+  border-bottom: 1px solid var(--border-soft);
+}
+
+.drawer-header h4 {
+  margin: 0;
+  font-size: 1.08rem;
+  font-weight: 700;
+}
+
+.drawer-header h4 i {
+  color: var(--accent-sage-deep);
+  margin-right: 6px;
+}
+
+.drawer-sub {
+  margin: 4px 0 0;
+  font-size: 0.82rem;
+  color: var(--ink-muted);
+}
+
+.drawer-close-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid var(--border-soft);
+  background: var(--bg-ivory);
+  color: var(--ink-primary);
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.drawer-body {
+  padding: 18px 20px 28px;
+  overflow-y: auto;
+  flex: 1;
+}
+
+.telemetry-toolbar,
+.lab-actions,
+.preset-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.telemetry-toolbar {
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.endpoint-tag,
+.preset-chip,
+.status-pill {
+  font-weight: 700;
+  border-radius: 14px;
+}
+
+.endpoint-tag,
+.preset-chip {
+  background: var(--bg-sage-mist);
+  border: 1px solid var(--border-soft);
+  color: var(--accent-sage-dark);
+  padding: 4px 10px;
+  font-size: 0.76rem;
+}
+
+.endpoint-tag {
+  font-family: monospace;
+  font-weight: 600;
+}
+
+.preset-row {
+  margin-bottom: 10px;
+}
+
+.preset-chip {
+  cursor: pointer;
+}
+
+.telemetry-grid,
+.dry-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.telemetry-grid {
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.tele-card,
+.lab-section {
+  background: var(--bg-cream);
+  border: 1px solid var(--border-soft);
+  border-radius: 12px;
+  padding: 12px 14px;
+}
+
+.lab-section {
+  margin-bottom: 14px;
+}
+
+.tele-label,
+.dry-field label {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--ink-muted);
+  margin-bottom: 3px;
+}
+
+.tele-value {
+  font-size: 0.9rem;
+  word-break: break-word;
+}
+
+.tele-value.ok { color: var(--accent-sage-deep); }
+.tele-value.warn { color: var(--warn-ink); }
+
+.lab-section h5 {
+  margin: 0 0 4px;
+  font-size: 0.94rem;
+  font-weight: 700;
+}
+
+.lab-desc {
+  margin: 0 0 12px;
+  font-size: 0.81rem;
+  color: var(--ink-muted);
+}
+
+.btn-lab-primary,
+.btn-lab-outline,
+.btn-lab-ghost {
+  border-radius: 8px;
+  padding: 7px 13px;
+  font-size: 0.83rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btn-lab-primary {
+  background: var(--accent-sage-deep);
+  color: var(--btn-ink);
+  border: none;
+}
+
+.btn-lab-primary:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+.btn-lab-outline {
+  background: var(--bg-ivory);
+  color: var(--accent-sage-deep);
+  border: 1px solid var(--accent-sage-deep);
+}
+
+.btn-lab-ghost {
+  background: transparent;
+  color: var(--ink-muted);
+  border: 1px solid var(--border-soft);
+}
+
+.call-log-list {
+  margin-top: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-height: 185px;
+  overflow-y: auto;
+}
+
+.call-log-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  background: var(--bg-ivory);
+  border: 1px solid var(--border-soft);
+  border-radius: 8px;
+  padding: 6px 10px;
+  font-size: 0.78rem;
+}
+
+.status-pill {
+  padding: 2px 8px;
+  flex-shrink: 0;
+}
+
+.status-2xx {
+  background: var(--bg-sage-mist);
+  color: var(--accent-sage-dark);
+}
+
+.status-429,
+.status-err {
+  background: var(--danger-bg);
+  color: var(--danger-ink);
+}
+
+.log-endpoint {
+  font-family: monospace;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.log-meta {
+  color: var(--ink-muted);
+  flex-shrink: 0;
+}
+
+.dry-form {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.dry-field input,
+.dry-field textarea,
+.json-viewer {
+  width: 100%;
+  background: var(--bg-ivory);
+  color: var(--ink-primary);
+  border: 1px solid var(--border-soft);
+  border-radius: 8px;
+  padding: 7px 10px;
+  font-size: 0.8rem;
+}
+
+.json-viewer {
+  margin: 0;
+  font-size: 0.76rem;
+  max-height: 220px;
+  overflow: auto;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
