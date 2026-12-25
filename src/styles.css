@@ -303,6 +303,7 @@ body {
 
   .reveal-pending,
   .reveal-entered,
+  [appScroll3d],
   .animate__animated {
     opacity: 1 !important;
     transform: none !important;
@@ -318,7 +319,6 @@ body {
   app-footer,
   app-custom-cursor,
   app-telemetry-drawer,
-  app-hero-3d-canvas,
   app-job-matcher,
   app-architecture-flow,
   .github-section,

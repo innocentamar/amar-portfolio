@@ -29,8 +29,9 @@
       <div
         class="col-lg-6"
         *ngFor="let group of visibleGroups; let i = index"
-        appScrollReveal
-        [revealDelay]="i * 80"
+        appScroll3d
+        [scroll3dIndex]="i"
+        [scroll3dMaxTilt]="13"
       >
         <div class="skill-bento-card" appTilt3d [tiltMax]="5">
           <div class="card-glow-bar"></div>

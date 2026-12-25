@@ -17,11 +17,11 @@ import { SkillsComponent } from './pages/skills/skills.component';
 import { ExperienceComponent } from './pages/experience/experience.component';
 import { JobMatcherComponent } from './pages/job-matcher/job-matcher.component';
 import { ScrollRevealDirective } from './directives/scroll-reveal.directive';
+import { Scroll3dDirective } from './directives/scroll3d.directive';
 import { Tilt3dDirective } from './directives/tilt3d.directive';
 import { CustomCursorComponent } from './components/custom-cursor/custom-cursor.component';
 import { ArchitectureFlowComponent } from './components/architecture-flow/architecture-flow.component';
 import { TelemetryDrawerComponent } from './components/telemetry-drawer/telemetry-drawer.component';
-import { Hero3dCanvasComponent } from './components/hero-3d-canvas/hero-3d-canvas.component';
 
 @NgModule({
   declarations: [
@@ -36,11 +36,11 @@ import { Hero3dCanvasComponent } from './components/hero-3d-canvas/hero-3d-canva
     ExperienceComponent,
     JobMatcherComponent,
     ScrollRevealDirective,
+    Scroll3dDirective,
     Tilt3dDirective,
     CustomCursorComponent,
     ArchitectureFlowComponent,
-    TelemetryDrawerComponent,
-    Hero3dCanvasComponent
+    TelemetryDrawerComponent
   ],
   imports: [
     BrowserModule,

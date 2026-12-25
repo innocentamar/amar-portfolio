@@ -9,8 +9,9 @@
       <div
         class="col-md-6 col-lg-4 project-item"
         *ngFor="let project of i18n.t.projectsSection.items; let i = index"
-        appScrollReveal
-        [revealDelay]="i * 75"
+        appScroll3d
+        [scroll3dIndex]="i"
+        [scroll3dMaxTilt]="14"
       >
         <div class="project-card" appTilt3d [tiltMax]="5">
           <div class="project-img-wrap" [style.background]="project.imageBg || 'transparent'">
