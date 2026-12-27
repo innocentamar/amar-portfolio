@@ -1,4 +1,4 @@
 export const environment = {
   production: true,
-  apiUrl: 'https://portfolio-api-q8zd.onrender.com/api'
+  apiUrl: 'https://amar-portfolio.116.203.92.99.sslip.io/api'
 };
